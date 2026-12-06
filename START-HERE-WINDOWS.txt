@@ -1,0 +1,27 @@
+JOB APPLICATION TRACKER PORTAL — WINDOWS SETUP
+
+1) Install Node.js 20+ and Docker Desktop.
+2) Extract this ZIP.
+3) Open the extracted folder in VS Code.
+4) Start Docker Desktop.
+5) Open a VS Code terminal in the project root and run:
+   docker compose up -d db
+
+6) Open Terminal 1:
+   cd apps/api
+   Copy-Item .env.example .env
+   npm install
+   npx prisma generate
+   npx prisma migrate dev --name init
+   npm run start:dev
+
+7) Open Terminal 2:
+   cd apps/web
+   Copy-Item .env.example .env.local
+   npm install
+   npm run dev
+
+8) Visit http://localhost:3000 and create your account.
+
+Keep both terminals running while using the app.
+If a command shows an error, copy the full error and ask for help before continuing.
